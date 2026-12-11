@@ -259,17 +259,23 @@ export function NearbySections({ data }: { data: AnalysisResult }) {
 
             {surveys && (
                 <>
-                    <h4>주변 조사 이력 (500m 이내)</h4>
+                    <h4>주변 조사 이력 (500m 이내{surveys.length > 0 ? `, ${surveys.length}건${surveys.length >= 50 ? ' 이상' : ''}` : ''})</h4>
                     {surveys.length > 0
-                        ? <ul className="notes surveys">{surveys.map((survey, index) => <SurveyItem key={index} survey={survey} />)}</ul>
+                        ? <ul className="notes surveys">{surveys.slice(0, 10).map((survey, index) => <SurveyItem key={index} survey={survey} />)}</ul>
                         : <p className="panel-sub">500m 안에 등록된 조사 기록이 없어요.</p>}
+                    {surveys.length > 10 && (
+                        <details className="more-surveys">
+                            <summary>나머지 {surveys.length - 10}건 더 보기</summary>
+                            <ul className="notes surveys">{surveys.slice(10).map((survey, index) => <SurveyItem key={index} survey={survey} />)}</ul>
+                        </details>
+                    )}
                     {dong && (
                         <p className="panel-sub" style={{ marginTop: 4 }}>
                             <a {...externalLink} href={`${STATUS_SEARCH_URL}${encodeURIComponent(dong)}`}>{dong} 발굴조사 허가 현황 보기 ↗</a>{' '}
                             <span className="muted small">(국가유산청, 최근 신청된 조사까지)</span>
                         </p>
                     )}
-                    <p className="disclaimer" style={{ marginTop: 4 }}>국가유산청 국가유산조사구역 자료예요. 가까운 순으로 최대 10건을 보여주고, 조사 종류와 연도는 보고서 이름에서 읽어낸 거라 실제와 다를 수 있어요. "보고서 찾기"는 국가유산청 발굴조사 보고서 목록을 조사 위치로 검색해요. 2017년쯤부터 제출된 발굴·시굴조사 보고서만 있고 지표조사 보고서는 없어서, 예전 조사는 안 나올 수 있어요. 조사기관 연락처는 한국문화유산협회 회원기관 목록에 있는 기관만 보여줘요. 보고서를 보거나 조사 내용을 물어볼 때 연락해 보세요.</p>
+                    <p className="disclaimer" style={{ marginTop: 4 }}>국가유산청 국가유산조사구역 자료예요. 가까운 순으로 최대 50건을 보여주고, 조사 종류와 연도는 보고서 이름에서 읽어낸 거라 실제와 다를 수 있어요. "보고서 찾기"는 국가유산청 발굴조사 보고서 목록을 조사 위치로 검색해요. 2017년쯤부터 제출된 발굴·시굴조사 보고서만 있고 지표조사 보고서는 없어서, 예전 조사는 안 나올 수 있어요. 조사기관 연락처는 한국문화유산협회 회원기관 목록에 있는 기관만 보여줘요. 보고서를 보거나 조사 내용을 물어볼 때 연락해 보세요.</p>
                 </>
             )}
         </>
