@@ -98,6 +98,15 @@ export default function App() {
         sidebarElement.current?.scrollTo({ top: 0 }); // 새 결과는 맨 위부터
     }
 
+    // 결과에 허용기준 구역이 걸쳤거나 세계유산 구역이 걸치거나 가까우면 그 레이어를 켬
+    const zoneFlags = (result: AnalysisResult) => {
+        const world = result.worldHeritage;
+        return {
+            allowance: (result.allowance || []).length > 0,
+            world: !!world && (world.district.length + world.core.length + world.buffer.length > 0 || !!world.nearest)
+        };
+    };
+
     // 한 지점의 필지를 진단 (지도 클릭, 주소 검색, 공유 링크에서 사용)
     async function diagnose(latlng: LatLng) {
         const controller = mapRef.current!;
@@ -116,6 +125,7 @@ export default function App() {
             if (data.parcel) {
                 const result = data as AnalysisResult;
                 controller.highlightParcel(result.parcel.geometry);
+                controller.showZoneLayers(zoneFlags(result));
                 // 휴대폰은 결과 창과 내용이 겹쳐서 짧은 팝업 + 그 부분으로 가는 버튼만
                 setPopupContent(marker, isPhone()
                     ? <CompactParcelPopup data={result} onJump={target => {
@@ -290,6 +300,7 @@ export default function App() {
 
         const controller = mapRef.current!;
         controller.highlightParcel(null);
+        controller.showZoneLayers(zoneFlags(siteData));
         controller.drawSiteParcels(
             data.parcels.map(item => ({
                 geometry: item.parcel.geometry,
