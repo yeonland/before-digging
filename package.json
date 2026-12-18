@@ -26,6 +26,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
+    "typecheck:api": "tsc -p api",
     "preview": "vite preview"
   }
 }
