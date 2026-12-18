@@ -2,13 +2,23 @@
 // - parcel: VWorld 연속지적도(LP_PA_CBND_BUBUN)
 // - 진단 내용과 자료 출처는 _lib/analyze.js 참고
 // - landUse: 토지이용계획(용도지역·개발제한구역 등 다른 토지 규제, _lib/land-use.js)
-const { area } = require('@turf/area');
-const { feature } = require('@turf/helpers');
-const { fetchVworldFeatures, fetchAreaData, analyze, getBbox, roundArea } = require('./_lib/analyze');
-const { fetchLandUse } = require('./_lib/land-use');
-const { CACHE_ONE_DAY, allowMethods, vworldAuth, inKorea } = require('./_lib/http');
+import type { VercelRequest, VercelResponse } from '@vercel/node';
+// @turf/area의 CommonJS 타입 선언이 이름 있는 가져오기를 막아 기본 가져오기로 씀 (실행 시 둘은 같은 함수)
+import area from '@turf/area';
+import { feature } from '@turf/helpers';
+import { fetchVworldFeatures, fetchAreaData, analyze, getBbox, roundArea } from './_lib/analyze';
+import { fetchLandUse } from './_lib/land-use';
+import { CACHE_ONE_DAY, allowMethods, vworldAuth, inKorea } from './_lib/http';
+import type { AnalysisResult } from '../src/shared/types';
 
-module.exports = async function handler(req, res) {
+// 연속지적도 피처에서 이 파일이 쓰는 속성
+interface ParcelProperties {
+    pnu: string;
+    addr: string;
+    jibun: string;
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!allowMethods(req, res)) return;
     const auth = vworldAuth(req, res);
     if (!auth) return;
@@ -23,7 +33,7 @@ module.exports = async function handler(req, res) {
     let parcels;
 
     try {
-        parcels = await fetchVworldFeatures(
+        parcels = await fetchVworldFeatures<ParcelProperties>(
             'LP_PA_CBND_BUBUN',
             `POINT(${lng} ${lat})`,
             apiKey,
@@ -66,5 +76,5 @@ module.exports = async function handler(req, res) {
         },
         ...result,
         landUse
-    });
-};
+    } satisfies AnalysisResult);
+}
