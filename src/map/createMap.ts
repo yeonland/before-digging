@@ -52,6 +52,7 @@ export interface MapController {
     highlightParcel(geometry: Geometry | null): void;
     showSiteBoundary(geometry: Geometry): void;
     drawSiteParcels(parcels: SiteParcelShape[], boundary: Geometry, onClick: (index: number) => void): void;
+    showZoneLayers(zones: { allowance: boolean; world: boolean }): void;
 }
 
 export function createMap(element: HTMLElement, onClick: (latlng: L.LatLng) => void): MapController {
@@ -222,13 +223,13 @@ export function createMap(element: HTMLElement, onClick: (latlng: L.LatLng) => v
             });
         });
 
-        // 버튼을 누르면 접고 펼침. 휴대폰처럼 좁은 화면에서는 접힌 채로 시작
+        // 버튼을 누르면 접고 펼침. 지도 칸이 좁은 화면(휴대폰, 작은 노트북)에서는 팝업을 가리지 않게 접힌 채로 시작
         const toggle = div.querySelector('.layer-menu-toggle') as HTMLButtonElement;
         const setOpen = (open: boolean) => {
             div.classList.toggle('is-collapsed', !open);
             toggle.setAttribute('aria-expanded', String(open));
         };
-        setOpen(!window.matchMedia('(max-width: 768px)').matches);
+        setOpen(!window.matchMedia('(max-width: 1200px)').matches); // styles.css의 1200px 기준과 같이
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.disableScrollPropagation(div);
         L.DomEvent.on(toggle, 'click', () => setOpen(div.classList.contains('is-collapsed')));
@@ -356,12 +357,24 @@ export function createMap(element: HTMLElement, onClick: (latlng: L.LatLng) => v
 
     map.on('click', event => onClick(event.latlng));
 
+    // 결과에 나온 구역(허용기준·세계유산)이 처음엔 꺼진 레이어라, 해당되면 켜서 지도에서 범위를 보여줌. 끄는 건 사용자에게 맡김
+    function showZoneLayers(zones: { allowance: boolean; world: boolean }) {
+        ([[allowanceLayer, zones.allowance], [worldLayer, zones.world]] as const).forEach(([layer, show]) => {
+            if (!show || map.hasLayer(layer)) return;
+            const input = document.querySelector<HTMLInputElement>(`.layer-menu input[data-index="${LAYER_ITEMS.findIndex(item => item.layer === layer)}"]`);
+            if (input) input.checked = true;
+            map.addLayer(layer);
+            map.fire('overlayadd', { layer });
+        });
+    }
+
     return {
         map,
         placeMarker,
         isActiveMarker: marker => marker === activeMarker,
         highlightParcel,
         showSiteBoundary,
-        drawSiteParcels
+        drawSiteParcels,
+        showZoneLayers
     };
 }

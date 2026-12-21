@@ -31,7 +31,7 @@ const EDGE_OVERLAP_AREA = 10;
 const NEARBY_RADIUS = 500;
 const NEARBY_LIMIT = 5;
 // 주변 조사 이력 최대 표시 개수
-const SURVEY_LIMIT = 10;
+const SURVEY_LIMIT = 50; // 화면은 가까운 10건만 펼치고 나머지는 접어 둠
 // 허용기준 주인을 찾을 때 열어 볼 주변 지정유산 최대 개수 (가까운 순, 한 번에 몇 개씩)
 const ALLOWANCE_CANDIDATES = 15;
 const ALLOWANCE_BATCH = 5;
@@ -417,7 +417,7 @@ async function analyze(targetFeature, data) {
             });
         const uniqueSurveys = [...byKey.values()];
 
-        // 위험도 등급용: 목록을 10건으로 자르기 전에 반경별 발굴·시굴조사 건수를 셈
+        // 위험도 등급용: 목록을 자르기 전에 반경별 발굴·시굴조사 건수를 셈
         const countExcavations = (radius) => uniqueSurveys
             .filter((survey) => survey.kind === 'excavation' && survey.distance <= radius).length;
         surveyStats = {

@@ -280,7 +280,10 @@ a {
     #help-btn {
         width: 32px;
     }
-    /* 오른쪽 위 레이어 메뉴를 검색창 아래로 */
+}
+
+/* 지도 칸이 좁아 검색창과 레이어 메뉴가 겹치는 화면(사이드바 420px + 검색창 460px + 메뉴): 메뉴를 검색창 아래로 */
+@media (max-width: 1200px) {
     .map-area .leaflet-top {
         top: 56px;
     }
@@ -700,9 +703,14 @@ a {
     margin-top: 6px;
     font-size: 13px;
 }
-.risk-criteria summary {
+.risk-criteria summary,
+.more-surveys summary {
     cursor: pointer;
     color: var(--accent);
+}
+.more-surveys {
+    margin-top: 6px;
+    font-size: 13px;
 }
 .risk-criteria table {
     margin-top: 6px;
