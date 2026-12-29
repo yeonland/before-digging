@@ -32,13 +32,16 @@ const REGIONS = {
     31: ['경기도', ['031', '032', '02']],
     32: ['강원특별자치도', ['033']],
     33: ['충청북도', ['043']],
-    34: ['충청남도', ['041', '042']],
+    34: ['충청남도', ['041']],
     35: ['전북특별자치도', ['063']],
     36: ['전남광주통합특별시', ['061', '062']],
     37: ['경상북도', ['054', '053']],
     38: ['경상남도', ['055']],
     50: ['제주특별자치도', ['064']]
 };
+
+// 시·도와 지역번호가 다른 곳 (포털에는 계룡시가 041로 잘못 적혀 있어, 그대로 걸면 엉뚱한 곳으로 연결됨)
+const AREA_CODES = { '충청남도 계룡시': ['042'] };
 
 async function getText(url) {
     for (let attempt = 1; ; attempt++) {
@@ -109,12 +112,16 @@ if (heritages.size < 100) {
 
 // 2. 안내 페이지의 "상세문의"에서 부서와 번호 읽기
 function parseContact(html, key, region) {
-    const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-    const match = text.match(/상 ?세 ?문 ?의 ?:? ?([^:]{2,60}?) ?\(?(0\d{1,2})[-). ]{1,2}(\d{3,4})[-. ](\d{4})/);
-    if (!match || !REGIONS[region][1].includes(match[2])) return null;
+    const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/&(nbsp|emsp|ensp);/g, ' ').replace(/\s+/g, ' ');
+    const match = text.match(/상 ?세 ?문 ?의 ?:? ?([^:]{2,60}?) ?☎? ?\(?(0\d{1,2})[-). ]{1,2}(\d{3,4})[-. ](\d{4})/);
+    if (!match || !(AREA_CODES[key] || REGIONS[region][1]).includes(match[2])) return null;
     // 시·도 부서나 다른 시·군·구 번호는 뺌
     const words = match[1].replace(/[(),]/g, ' ').trim().split(/\s+/);
     const name = key.split(' ').pop();
+    // 제주는 시가 아니라 도의 세계유산본부가 맡음
+    if (key.startsWith('제주') && words[1] === '세계유산본부') {
+        return { department: `${words[0]} ${words[1]} ${words[words.length - 1]}`, phone: `${match[2]}-${match[3]}-${match[4]}` };
+    }
     const index = words.findIndex((word) => word === name || word === `${name}청` || (name.startsWith('세종') && word.startsWith('세종')));
     const department = index < 0 ? '' : words.slice(index + 1).join(' ');
     if (!/[가-힣](과|팀|실|관|소|단|담당관)$/.test(department)) return null;

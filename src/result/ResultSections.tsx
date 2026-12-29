@@ -134,6 +134,11 @@ export function ContactSection({ address, departments }: { address?: string; dep
     const found = findDepartment(departments, district);
     const office = officeName(district);
     const contact = findPhone(departments, district);
+    // 번호가 적힌 부서 이름이 지금 부서와 다르면(조직 개편 전 이름 등) 확인하라고 알림
+    const contactName = contact?.department.split(' ').pop();
+    // 제주는 도 부서(세계유산본부)가 맡아서 시청 이름을 붙이지 않음
+    const contactOffice = contact?.department.startsWith(district.split(' ')[0]) ? '' : `${office} `;
+    const renamed = Boolean(found && contactOffice && !found.departments.some(path => path.split(' ').pop() === contactName));
     const deptLabel = (path: string, index: number) => {
         const parts = path.split(' ');
         const name = parts.pop();
@@ -169,7 +174,7 @@ export function ContactSection({ address, departments }: { address?: string; dep
                 ) : (
                     <a className="call-button" href="tel:110">📞 110 정부민원안내콜센터 연결</a>
                 )}
-                {contact && <p className="disclaimer" style={{ marginTop: 4 }}>전화번호: {office} {contact.department}{contact.source && ` (출처: ${contact.source})`}. 바뀌었을 수 있어요.</p>}
+                {contact && <p className="disclaimer" style={{ marginTop: 4 }}>전화번호: {contactOffice}{contact.department}{contact.source && ` (출처: ${contact.source})`}. {renamed ? '지금 부서 이름과 달라서 번호가 바뀌었을 수 있으니, 전화할 때 문화유산 담당인지 확인해 보세요.' : '바뀌었을 수 있어요.'}</p>}
                 {found && departments?.baseDate && (
                     <p className="disclaimer" style={{ marginTop: 4 }}>부서 이름: 행정안전부 행정표준코드 기관코드 ({departments.baseDate} 기준). 조직 개편으로 바뀌었을 수 있어요.</p>
                 )}
