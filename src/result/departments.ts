@@ -5,6 +5,8 @@ export interface DepartmentPhone {
     department: string;
     phone: string;
     source?: string; // 번호가 나온 곳
+    fixed?: boolean; // 지자체 홈페이지 등에서 따로 찾은 번호 (자동 갱신이 덮어쓰지 않음)
+    confirmed?: boolean; // 문화유산 담당 부서로 안내된 것을 확인함 (부서 이름도 기관코드 자료 대신 이것을 씀)
 }
 
 export interface DepartmentData {

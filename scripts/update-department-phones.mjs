@@ -3,6 +3,7 @@
 // - 시·도 지정 유산의 안내 페이지마다 "상세문의: 충청남도 천안시 문화관광과 041-521-5168"처럼 지자체 담당 부서가 적혀 있음
 //   국가유산청 목록 API로 시·군·구마다 유산을 찾고, 안내 페이지 몇 개를 읽어 가장 많이 나온 번호를 씀
 // - 접속이 자주 끊겨서 다시 시도함. 이번에 번호를 못 읽은 시·군·구는 전에 받은 번호를 그대로 둠
+// - fixed: true인 줄은 지자체 홈페이지 등에서 따로 찾은 번호라 덮어쓰지 않음 (바뀌면 손으로 고침)
 // 사용: node scripts/update-department-phones.mjs            → 전체
 //       node scripts/update-department-phones.mjs --missing  → 번호가 없는 시·군·구만
 import { readFile, writeFile } from 'node:fs/promises';
@@ -146,7 +147,7 @@ const previous = await readFile(OUTPUT_FILE, 'utf8').then(JSON.parse).catch(() =
 const departments = JSON.parse(await readFile(DEPARTMENTS_FILE, 'utf8')).districts;
 const result = { ...previous.districts };
 const onlyMissing = process.argv.includes('--missing');
-const targets = [...heritages].filter(([key]) => !onlyMissing || !result[key]);
+const targets = [...heritages].filter(([key]) => !result[key]?.some((row) => row.fixed) && (!onlyMissing || !result[key]));
 let readCount = 0;
 let pageFailures = 0;
 

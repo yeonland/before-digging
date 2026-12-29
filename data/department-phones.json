@@ -2,9 +2,11 @@
  "districts": {
   "강원특별자치도 강릉시": [
    {
-    "department": "문화예술과",
-    "phone": "033-640-5118",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화유산과",
+    "phone": "033-640-5581",
+    "source": "강릉시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "강원특별자치도 고성군": [
@@ -59,8 +61,10 @@
   "강원특별자치도 원주시": [
    {
     "department": "역사박물관",
-    "phone": "033-737-2791",
-    "source": "국가유산청 국가유산포털"
+    "phone": "033-737-2795",
+    "source": "원주시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "강원특별자치도 인제군": [
@@ -93,9 +97,11 @@
   ],
   "강원특별자치도 태백시": [
    {
-    "department": "관광문화과",
-    "phone": "033-550-3789",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화관광과",
+    "phone": "033-550-3962",
+    "source": "태백시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "강원특별자치도 평창군": [
@@ -121,9 +127,10 @@
   ],
   "강원특별자치도 횡성군": [
    {
-    "department": "기획감사실",
-    "phone": "033-340-2223",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화예술팀",
+    "phone": "033-340-5951",
+    "source": "횡성군청 홈페이지",
+    "fixed": true
    }
   ],
   "경기도 가평군": [
@@ -213,8 +220,10 @@
   "경기도 수원시": [
    {
     "department": "문화예술과",
-    "phone": "031-5191-3085",
-    "source": "국가유산청 국가유산포털"
+    "phone": "031-5191-3839",
+    "source": "수원시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "경기도 시흥시": [
@@ -317,9 +326,10 @@
   ],
   "경기도 평택시": [
    {
-    "department": "문화예술과",
-    "phone": "031-8024-3249",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화유산관광과",
+    "phone": "031-8024-3242",
+    "source": "평택시청 홈페이지",
+    "fixed": true
    }
   ],
   "경기도 포천시": [
@@ -415,9 +425,11 @@
   ],
   "경상남도 진주시": [
    {
-    "department": "문화관광담당관실",
+    "department": "문화유산과",
     "phone": "055-749-5312",
-    "source": "국가유산청 국가유산포털"
+    "source": "진주시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "경상남도 창녕군": [
@@ -450,9 +462,11 @@
   ],
   "경상남도 함안군": [
    {
-    "department": "가야사담당관",
-    "phone": "055-580-2554",
-    "source": "국가유산청 국가유산포털"
+    "department": "세계유산관광과",
+    "phone": "055-580-2551",
+    "source": "함안군청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "경상남도 함양군": [
@@ -478,9 +492,11 @@
   ],
   "경상북도 경주시": [
    {
-    "department": "문화재과",
+    "department": "문화유산과",
     "phone": "054-779-6110",
-    "source": "국가유산청 국가유산포털"
+    "source": "국가유산청 고시",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "경상북도 고령군": [
@@ -669,7 +685,9 @@
    {
     "department": "문화홍보과",
     "phone": "053-663-2184",
-    "source": "대구 서구청 홈페이지"
+    "source": "대구 서구청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "대구광역시 수성구": [
@@ -954,9 +972,11 @@
   ],
   "서울특별시 송파구": [
    {
-    "department": "역사문화재과",
+    "department": "문화유산과",
     "phone": "02-2147-2001",
-    "source": "국가유산청 국가유산포털"
+    "source": "송파구청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "서울특별시 양천구": [
@@ -1052,9 +1072,11 @@
   ],
   "인천광역시 강화군": [
    {
-    "department": "문화재과",
+    "department": "국가유산과",
     "phone": "032-930-3893",
-    "source": "국가유산청 국가유산포털"
+    "source": "강화군청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "인천광역시 검단구": [
@@ -1117,7 +1139,8 @@
    {
     "department": "관광문화과",
     "phone": "032-899-2210",
-    "source": "옹진군청 홈페이지"
+    "source": "옹진군청 홈페이지",
+    "fixed": true
    }
   ],
   "인천광역시 제물포구": [
@@ -1199,9 +1222,11 @@
   ],
   "전남광주통합특별시 목포시": [
    {
-    "department": "문화예술과",
+    "department": "도시유산과",
     "phone": "061-270-8320",
-    "source": "국가유산청 국가유산포털"
+    "source": "목포시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전남광주통합특별시 무안군": [
@@ -1234,23 +1259,29 @@
   ],
   "전남광주통합특별시 순천시": [
    {
-    "department": "문화예술과",
-    "phone": "061-749-6813",
-    "source": "국가유산청 국가유산포털"
+    "department": "국가유산과",
+    "phone": "061-749-3813",
+    "source": "순천시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전남광주통합특별시 신안군": [
    {
-    "department": "세계유산팀",
-    "phone": "061-240-8645",
-    "source": "국가유산청 국가유산포털"
+    "department": "세계유산과",
+    "phone": "061-240-8655",
+    "source": "신안군청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전남광주통합특별시 여수시": [
    {
-    "department": "문화예술과",
-    "phone": "061-659-4756",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화유산과",
+    "phone": "061-659-2831",
+    "source": "국가유산청 고시",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전남광주통합특별시 영광군": [
@@ -1311,16 +1342,19 @@
   ],
   "전남광주통합특별시 화순군": [
    {
-    "department": "문화관광과",
-    "phone": "061-379-3178",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화유산과",
+    "phone": "061-379-3176",
+    "source": "화순군청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전북특별자치도 고창군": [
    {
-    "department": "문화예술과",
-    "phone": "063-560-2444",
-    "source": "국가유산청 국가유산포털"
+    "department": "세계유산과",
+    "phone": "063-560-2946",
+    "source": "고창군청 홈페이지",
+    "fixed": true
    }
   ],
   "전북특별자치도 군산시": [
@@ -1374,9 +1408,11 @@
   ],
   "전북특별자치도 익산시": [
    {
-    "department": "역사문화재과",
+    "department": "문화유산과",
     "phone": "063-859-5791",
-    "source": "국가유산청 국가유산포털"
+    "source": "익산시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전북특별자치도 임실군": [
@@ -1395,9 +1431,11 @@
   ],
   "전북특별자치도 전주시": [
    {
-    "department": "전통문화유산과",
+    "department": "국가유산관리과",
     "phone": "063-281-5139",
-    "source": "국가유산청 국가유산포털"
+    "source": "전주시청 공고",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "전북특별자치도 정읍시": [
@@ -1432,7 +1470,9 @@
    {
     "department": "문화체육관광실 문화예술팀",
     "phone": "042-840-2404",
-    "source": "계룡시청 홈페이지"
+    "source": "계룡시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "충청남도 공주시": [
@@ -1528,9 +1568,11 @@
   ],
   "충청남도 홍성군": [
    {
-    "department": "문화관광과",
-    "phone": "041-630-1689",
-    "source": "국가유산청 국가유산포털"
+    "department": "문화유산과",
+    "phone": "041-630-1225",
+    "source": "홍성군청 홈페이지",
+    "fixed": true,
+    "confirmed": true
    }
   ],
   "충청북도 괴산군": [
