@@ -5,6 +5,7 @@ export interface DepartmentPhone {
     department: string;
     phone: string;
     source?: string; // 번호가 나온 곳
+    when?: string; // 위치에 따라 담당이 다를 때 언제 거는 번호인지 (예: 수원화성 주변이면). 이 값이 있으면 모두 보여줌
     fixed?: boolean; // 지자체 홈페이지 등에서 따로 찾은 번호 (자동 갱신이 덮어쓰지 않음)
     confirmed?: boolean; // 문화유산 담당 부서로 안내된 것을 확인함 (부서 이름도 기관코드 자료 대신 이것을 씀)
 }
@@ -64,19 +65,20 @@ const PHONE_KEYWORDS = [
     ['유산', '역사문화', '관광문화']
 ];
 
-// 관할 시·군·구의 문화유산 담당 부서 전화번호 (번호가 비어 있는 줄은 뺌, 없으면 null)
+// 관할 시·군·구의 문화유산 담당 부서 전화번호 (번호가 비어 있는 줄은 뺌, 없으면 빈 목록. 보통 하나)
 // 자료가 모두 국가유산포털의 문화유산 문의처라서 부서 이름에 낱말이 없어도(문화관광과, 문화예술과 등) 씀
 // 엉뚱한 곳에 전화하지 않게, 시·군·구 이름만 같은 다른 시·도(고성군, 중구 등)의 번호는 쓰지 않음
-export function findPhone(data: DepartmentData | null, district: string | null): DepartmentPhone | null {
-    if (!data?.phones || !district) return null;
+export function findPhones(data: DepartmentData | null, district: string | null): DepartmentPhone[] {
+    if (!data?.phones || !district) return [];
     const [sido, ...rest] = district.split(' ');
     const alias = [SIDO_ALIASES[sido] || sido, ...rest].join(' ');
     const rows = (data.phones[district] || data.phones[alias] || []).filter(row => /\d/.test(row.phone || ''));
+    if (rows.some(row => row.when)) return rows;
     for (const keywords of PHONE_KEYWORDS) {
         const row = rows.find(item => keywords.some(word => item.department.includes(word)));
-        if (row) return row;
+        if (row) return [row];
     }
-    return rows[0] || null;
+    return rows.slice(0, 1);
 }
 
 // 부서가 속한 청 이름: 종로구 → 종로구청, 세종특별자치시 → 세종특별자치시청

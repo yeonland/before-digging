@@ -219,6 +219,15 @@
   ],
   "경기도 수원시": [
    {
+    "when": "수원화성 주변이면",
+    "department": "문화유산복원과",
+    "phone": "031-5191-4472",
+    "source": "수원시청 홈페이지",
+    "fixed": true,
+    "confirmed": true
+   },
+   {
+    "when": "그 밖의 지역이면",
     "department": "문화예술과",
     "phone": "031-5191-3839",
     "source": "수원시청 홈페이지",
