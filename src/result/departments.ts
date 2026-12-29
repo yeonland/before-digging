@@ -1,6 +1,6 @@
 // 시·군·구 문화유산 담당 부서 이름 (scripts/update-departments.mjs로 행정표준코드 기관코드에서 만듦)
 
-// 부서 전화번호 한 줄 (data/department-phones.json). 기관코드 자료에는 전화번호가 없어 따로 둠
+// 부서 전화번호 한 줄 (data/department-phones.json). scripts/update-department-phones.mjs로 국가유산포털에서 만듦
 export interface DepartmentPhone {
     department: string;
     phone: string;
@@ -56,23 +56,25 @@ export function findDepartment(data: DepartmentData | null, district: string | n
     return key ? { key, ...data.districts[key] } : null;
 }
 
-// 부서 이름에 들어 있으면 담당 부서로 보는 낱말 (앞 순위부터 찾음)
+// 번호가 여러 줄이면 부서 이름에 이 낱말이 든 줄을 먼저 씀 (앞 순위부터)
 const PHONE_KEYWORDS = [
     ['문화유산', '문화재'],
     ['유산', '역사문화', '관광문화']
 ];
 
 // 관할 시·군·구의 문화유산 담당 부서 전화번호 (번호가 비어 있는 줄은 뺌, 없으면 null)
-// 전화번호 자료에는 일부 지자체만 있으므로, 이름만 같은 다른 시·도의 구(중구 등)로 이어지지 않게 전체 목록에서 찾은 이름을 씀
+// 자료가 모두 국가유산포털의 문화유산 문의처라서 부서 이름에 낱말이 없어도(문화관광과, 문화예술과 등) 씀
+// 엉뚱한 곳에 전화하지 않게, 시·군·구 이름만 같은 다른 시·도(고성군, 중구 등)의 번호는 쓰지 않음
 export function findPhone(data: DepartmentData | null, district: string | null): DepartmentPhone | null {
     if (!data?.phones || !district) return null;
-    const key = findDistrictKey(data.districts, district) || district;
-    const rows = (data.phones[key] || []).filter(row => /\d/.test(row.phone || ''));
+    const [sido, ...rest] = district.split(' ');
+    const alias = [SIDO_ALIASES[sido] || sido, ...rest].join(' ');
+    const rows = (data.phones[district] || data.phones[alias] || []).filter(row => /\d/.test(row.phone || ''));
     for (const keywords of PHONE_KEYWORDS) {
         const row = rows.find(item => keywords.some(word => item.department.includes(word)));
         if (row) return row;
     }
-    return null;
+    return rows[0] || null;
 }
 
 // 부서가 속한 청 이름: 종로구 → 종로구청, 세종특별자치시 → 세종특별자치시청
