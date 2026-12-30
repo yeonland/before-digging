@@ -71,6 +71,8 @@ else if (/\.zip$/i.test(inputPath)) raw = pickText(unzip(await readFile(inputPat
 else raw = await readFile(inputPath);
 
 const HERITAGE = /국가유산|문화유산|문화재|유산/;
+// 이름에 '유산'이 들어가지만 문화유산 담당이 아닌 과 (태백시 석탄산업유산과, 평창군 올림픽유산과)
+const NOT_HERITAGE = /산업유산|올림픽유산/;
 // 담당 부서가 아닌 기관(재단, 박물관 등)과 다른 업무 부서는 뺌
 const NOT_DEPARTMENT = /재단|센터|박물관|도서관|미술관|기념관|위원|보건|교육|의회|사업소|본부$|해녀/;
 
@@ -107,7 +109,7 @@ for (const district of districts) {
         .map((org) => org.full.slice(prefix.length));
     const last = (path) => path.split(' ').pop();
 
-    const heritage = units.filter((path) => HERITAGE.test(last(path)));
+    const heritage = units.filter((path) => HERITAGE.test(last(path)) && !NOT_HERITAGE.test(last(path)));
     const culture = units
         .filter((path) => /문화/.test(last(path)) && !/주차|교통|공원|청년|여성|가족|복지|일자리/.test(last(path)))
         // 이름이 짧을수록(문화과, 문화관광과) 일반 문화 업무 부서일 가능성이 높음

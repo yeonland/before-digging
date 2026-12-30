@@ -1,7 +1,7 @@
 // 결과 패널의 탭 내용: 국가유산(해야 할 일·굴착 깊이·비용·알아두세요), 주변 자료(유적·조사 이력), 문의처
 // (다른 토지 규제 탭은 LandUseSection.tsx)
 import type { Guidance } from './guidance.js';
-import { findDepartment, officeName, type DepartmentData } from './departments';
+import { findDepartment, findPhones, officeName, type DepartmentData } from './departments';
 import { addressDistrict, addressDong, reportSearchWord, REPORT_SEARCH_URL, STATUS_SEARCH_URL } from './links';
 import type { Agency, AnalysisResult, Elevation, Survey } from '../shared/types';
 
@@ -126,14 +126,20 @@ function SurveyItem({ survey }: { survey: Survey }) {
     );
 }
 
-// 관할 시·군·구 문화유산 담당 부서 (부서 이름은 행정표준코드, 전화번호는 자료에 없어 검색·110 안내)
+// 관할 시·군·구 문화유산 담당 부서 (부서 이름은 행정표준코드, 전화번호는 자료에 있는 곳만 바로 걸고 없으면 110)
 export function ContactSection({ address, departments }: { address?: string; departments: DepartmentData | null }) {
     const district = addressDistrict(address);
     if (!district) return null;
 
     const found = findDepartment(departments, district);
     const office = officeName(district);
-    const deptName = (path: string) => path.split(' ').pop();
+    const contacts = findPhones(departments, district);
+    const contact = contacts[0];
+    // 번호가 적힌 부서 이름이 지금 부서와 다르면(조직 개편 전 이름 등) 확인하라고 알림
+    const contactName = contact?.department.split(' ').pop();
+    // 제주는 도 부서(세계유산본부)가 맡아서 시청 이름을 붙이지 않음
+    const contactOffice = contact?.department.startsWith(district.split(' ')[0]) ? '' : `${office} `;
+    const renamed = Boolean(found && !contact?.confirmed && contactOffice && !found.departments.some(path => path.split(' ').pop() === contactName));
     const deptLabel = (path: string, index: number) => {
         const parts = path.split(' ');
         const name = parts.pop();
@@ -147,19 +153,20 @@ export function ContactSection({ address, departments }: { address?: string; dep
 
     let title;
     let body;
-    let searchWord;
-    if (found && found.sure) {
+    if (contact?.confirmed) {
+        title = <>관할 부서: {office} <b>{contacts.map(item => item.department).join(', ')}</b></>;
+        body = contacts.length > 1
+            ? '땅의 위치에 따라 담당 부서가 달라요. 맞는 쪽으로 전화하세요.'
+            : '위 안내에서 "관할 시·군·구에 문의"는 이 부서를 말해요.';
+    } else if (found && found.sure) {
         title = <>관할 부서: {found.departments.map(deptLabel)}</>;
         body = '위 안내에서 "관할 시·군·구에 문의"는 이 부서를 말해요.';
-        searchWord = `${office} ${deptName(found.departments[0])} 전화번호`;
     } else if (found) {
         title = <>관할 부서(추정): {found.departments.map(deptLabel)}</>;
         body = `${office}에는 이름에 '문화유산'이 들어간 부서가 없어서, 문화 업무 부서를 찾았어요. 이 부서 안의 문화유산 담당 팀이 맡는 경우가 많지만, 다른 부서일 수도 있으니 전화할 때 문화유산(현상변경·매장유산) 담당인지 확인해 보세요.`;
-        searchWord = `${office} ${deptName(found.departments[0])} 전화번호`;
     } else {
         title = <>관할: {district} 문화유산 담당 부서</>;
         body = '부서 이름을 찾지 못했어요. 지자체마다 부서 이름이 달라요(문화유산과, 문화예술과, 문화관광과 등).';
-        searchWord = `${district} 문화유산 담당 부서 전화번호`;
     }
 
     return (
@@ -168,11 +175,17 @@ export function ContactSection({ address, departments }: { address?: string; dep
             <div className="step info">
                 <div className="step-title">{title}</div>
                 <div>{body}</div>
-                <ul className="step-items">
-                    <li><a {...externalLink} href={`https://search.naver.com/search.naver?query=${encodeURIComponent(searchWord)}`}>{found ? '전화번호 찾기' : `${district} 문화유산 담당 부서 찾기`} ↗</a></li>
-                    <li>찾기 어려우면 정부민원안내콜센터 ☎ <a className="survey-link" href="tel:110">110</a>에 "{district} 문화유산 담당 부서"를 물어보면 연결해 줘요.</li>
-                </ul>
-                {found && departments?.baseDate && (
+                {contacts.map(item => (
+                    <div key={item.phone}>
+                        {item.when && <div className="call-when"><b>{item.when}</b> {item.department}</div>}
+                        <a className="call-button" href={`tel:${item.phone.replace(/[^\d+]/g, '')}`}>📞 {item.phone} 바로 전화</a>
+                    </div>
+                ))}
+                {!contact && (
+                    <a className="call-button" href="tel:110">📞 110 정부민원안내콜센터 연결</a>
+                )}
+                {contact && <p className="disclaimer" style={{ marginTop: 4 }}>전화번호: {contactOffice}{contacts.map(item => item.department).join(', ')}{contact.source && ` (출처: ${contact.source})`}. {renamed ? '지금 부서 이름과 달라서 번호가 바뀌었을 수 있으니, 전화할 때 문화유산 담당인지 확인해 보세요.' : '바뀌었을 수 있어요.'}</p>}
+                {found && !contact?.confirmed && departments?.baseDate && (
                     <p className="disclaimer" style={{ marginTop: 4 }}>부서 이름: 행정안전부 행정표준코드 기관코드 ({departments.baseDate} 기준). 조직 개편으로 바뀌었을 수 있어요.</p>
                 )}
             </div>
