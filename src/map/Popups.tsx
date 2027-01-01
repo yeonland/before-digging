@@ -85,7 +85,7 @@ export function ParcelPopup({ data, onShowPanel, onShowOverlaps }: {
             )}
             {nearest && <p style={note12}>가장 가까운 문화유적: {nearest.name} · 약 {nearest.distance}m</p>}
             {surveyCount > 0 && (
-                <p style={{ ...note12, margin: '2px 0 0 0' }}>주변 500m 조사 이력 {surveyCount}건{surveyCount >= 10 ? ' 이상' : ''}</p>
+                <p style={{ ...note12, margin: '2px 0 0 0' }}>주변 500m 조사 이력 {surveyCount}건{surveyCount >= 50 ? ' 이상' : ''}</p>
             )}
             {landRules.length > 0 && (
                 <p style={{ ...note12, margin: '2px 0 0 0' }}>다른 토지 규제: <b>{landRules.map(rule => rule.title).join(', ')}</b></p>
